@@ -1,0 +1,31 @@
+# Padrão para Hostinger/Apache
+
+# Garante que o arquivo de entrada seja o index.php
+DirectoryIndex index.php index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Ajuste a base se o site estiver em subpasta (ex.: /saberon/)
+  RewriteBase /
+
+  # Ignora arquivos e pastas reais
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Redireciona todas as outras requisições para index.php
+  RewriteRule ^ index.php [L]
+</IfModule>
+
+# Bloqueia listagem de diretórios, mas não bloqueia acesso ao índice
+Options -Indexes
+
+# Segurança básica de arquivos sensíveis
+<FilesMatch "\.(env|sql|ini|log|lock)$">
+  Require all denied
+</FilesMatch>
+
+# Permite acesso a assets estáticos
+<FilesMatch "\.(css|js|png|jpg|jpeg|gif|svg|webp|ico|woff|woff2|ttf)$">
+  Require all granted
+</FilesMatch>

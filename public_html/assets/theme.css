@@ -1,0 +1,54 @@
+/* SaberON Global Theme */
+:root{
+  --color-fundo:#2c2e30;
+  --color-corpo:#171a1a;
+  --color-text:#ffffff;
+  --color-text-muted:#7f7f7f;
+  --color-link:#1278c7;
+  --color-border:#2f3436;
+  /* Primária baseada na logo azul */
+  --color-primary:#3bbcf2;        /* botão/ativa */
+  --color-primary-hover:#1ea6e0;   /* hover */
+  --color-primary-weak:#60c9f5;    /* textos/realces leves */
+}
+
+html,body{background:var(--color-fundo) !important;color:var(--color-text) !important;}
+
+/* Containers / cards */
+.card, .content-list, .showcase-section, .segment, .list, .list-item, .card-body, .card-header, .modal, .modal-overlay .modal, .provas-container,
+.exibicao-container, .certificado-container, .gamificacao-container, .definicoes-container{background-color:var(--color-corpo) !important;border-color:var(--color-border) !important;}
+
+/* Header */
+.header{background:#000 !important;border-bottom:1px solid var(--color-border) !important;}
+.logo{color:var(--color-primary-weak) !important;}
+
+/* Navigation */
+.nav-item, .nav a, .tab{color:#9ca3af !important;}
+.nav-item:hover, .tab:hover{color:#fff !important;}
+.nav-item.active, .tab.active{color:var(--color-primary) !important;}
+.tab.active::after{content:'';display:block;height:2px;background:var(--color-primary);}
+
+/* Inputs */
+input[type=text], input[type=email], input[type=password], input[type=number], select, textarea,
+.input, .select{background:var(--color-corpo) !important;border:1px solid var(--color-border) !important;color:var(--color-text) !important;}
+
+/* Text */
+.small, .meta, .setting-description{color:var(--color-text-muted) !important;}
+
+/* Links */
+a{color:var(--color-link);} a:hover{opacity:.9}
+
+/* Buttons padrão do sistema */
+.btn, .action-btn{color:#fff}
+.btn-primary, .btn{background:var(--color-primary) !important;border-color:var(--color-primary) !important;color:#fff !important;}
+.btn-primary:hover, .btn:hover{background:var(--color-primary-hover) !important;border-color:var(--color-primary-hover) !important;}
+.action-btn:hover{border-color:var(--color-primary) !important}
+
+/* Inputs foco em azul da marca */
+input:focus, textarea:focus, select:focus, .input:focus, .select:focus{outline:none !important;border-color:var(--color-primary) !important;box-shadow:0 0 0 2px rgba(59,188,242,0.15) !important;}
+
+/* Badges e contadores */
+.badge-primary{background:rgba(59,188,242,0.15) !important;border:1px solid rgba(59,188,242,0.35) !important;color:var(--color-primary) !important;}
+
+/* Footer links */
+.footer-links a{color:var(--color-text-muted) !important;}
